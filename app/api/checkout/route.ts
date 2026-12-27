@@ -70,7 +70,7 @@ export async function POST(request: Request) {
       line_items: lineItems,
       mode: "payment",
       locale: "en",
-      success_url: `${process.env.NEXT_PUBLIC_BASE_URL ?? "https://amachi-hoshizora.vercel.app"}/success`,
+      success_url: `${process.env.NEXT_PUBLIC_BASE_URL ?? "https://amachi-hoshizora.vercel.app"}/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${process.env.NEXT_PUBLIC_BASE_URL ?? "https://amachi-hoshizora.vercel.app"}/cancel`,
       // Collect shipping address (required for delivery)
       shipping_address_collection: {
