@@ -18,6 +18,8 @@ interface CartItem {
 
 interface CartContextType {
   cartItems: CartItem[];
+  /** 保存したカートの復元が済んだか */
+  hydrated: boolean;
   addToCart: (product: Product, quantity?: number) => void;
   removeFromCart: (productId: number) => void;
   clearCart: () => void;
@@ -27,6 +29,7 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType>({
   cartItems: [],
+  hydrated: false,
   addToCart: () => {},
   removeFromCart: () => {},
   clearCart: () => {},
@@ -107,6 +110,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     <CartContext.Provider
       value={{
         cartItems,
+        hydrated,
         addToCart,
         removeFromCart,
         clearCart,
